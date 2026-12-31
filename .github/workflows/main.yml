@@ -1,5 +1,5 @@
 
-name: Build and Deploy React Portfolio
+name: Build and Deploy Portfolio
 
 on:
   push:
@@ -18,19 +18,23 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Build React portfolio
+      - name: Build portfolio
         run: npm run build
 
-      - name: Deploy to GitHub Pages
+      - name: Deploy portfolio
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
