@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowDownRight,
   ArrowUpRight,
+  Download,
   Menu,
   X,
   Code2,
@@ -27,6 +28,7 @@ import {
   siReact,
 } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
+import resumeUrl from "../assets/DANIEL GUNASEKARAN K.pdf";
 
 type ProjectColor = "mint" | "violet" | "blue" | "amber";
 
@@ -488,6 +490,14 @@ const AppBase: React.FC = () => {
             <div className="hero-actions">
               <a className="button button-lime" href="#work">
                 Explore my work <ArrowUpRight size={17} />
+              </a>
+              <a
+                className="text-link"
+                href={resumeUrl}
+                download="Daniel Gunasekaran Resume.pdf"
+                aria-label="Download Daniel Gunasekaran's resume"
+              >
+                Download resume <Download size={17} />
               </a>
               <a className="text-link" href="#about">
                 Get to know me <ArrowDownRight size={17} />
